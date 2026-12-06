@@ -1,0 +1,902 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dhairya Sharma | Business &amp; Data Analyst ePortfolio</title>
+  <style>
+    :root {
+      --bg: #f4f6f9;
+      --surface: #ffffff;
+      --surface-alt: #eef2f6;
+      --ink: #0f2537;
+      --muted: #4a6073;
+      --primary: #0f2537;
+      --accent: #1b5ec9;
+      --accent-soft: #e6effc;
+      --border: #d6dfe8;
+      --chip-bg: #f1f5f9;
+      --chip-ink: #1e3548;
+      --shadow: 0 4px 18px rgba(15, 37, 55, 0.05);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.62;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    a:hover {
+      text-decoration: underline;
+    }
+
+    .navbar {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(255, 255, 255, 0.96);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav-container {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 0.85rem 1.25rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-weight: 700;
+      font-size: 1rem;
+      color: var(--ink);
+      letter-spacing: -0.01em;
+    }
+
+    .brand-indicator {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+
+    .nav-menu {
+      display: flex;
+      align-items: center;
+      gap: 0.3rem;
+      flex-wrap: wrap;
+    }
+
+    .nav-menu a {
+      color: var(--muted);
+      font-size: 0.88rem;
+      font-weight: 600;
+      padding: 0.35rem 0.65rem;
+      border-radius: 8px;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-menu a:hover,
+    .nav-menu a.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .page-shell {
+      max-width: 1140px;
+      margin: 0 auto;
+      padding: 1.75rem 1.25rem 4rem;
+    }
+
+    .hero {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 2.1rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 175px 1fr;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .portrait {
+      width: 175px;
+      height: 210px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 0.5rem;
+      font-size: 0.82rem;
+      color: var(--muted);
+    }
+
+    .portrait img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+      margin-bottom: 0.75rem;
+    }
+
+    .pill {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 0.25rem 0.72rem;
+      border-radius: 999px;
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .pill.muted {
+      background: var(--chip-bg);
+      color: var(--chip-ink);
+    }
+
+    h1 {
+      font-size: 2.1rem;
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+      margin-bottom: 0.4rem;
+    }
+
+    .credentials-line {
+      color: var(--muted);
+      font-size: 0.95rem;
+      margin-bottom: 0.9rem;
+    }
+
+    .positioning-copy {
+      font-size: 1rem;
+      color: var(--ink);
+      max-width: 72ch;
+      margin-bottom: 1.3rem;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.4rem;
+      padding: 0.6rem 1.05rem;
+      border-radius: 9px;
+      font-size: 0.88rem;
+      font-weight: 600;
+      border: 1px solid var(--primary);
+      background: var(--primary);
+      color: #ffffff;
+      cursor: pointer;
+    }
+
+    .btn:hover {
+      opacity: 0.93;
+      text-decoration: none;
+    }
+
+    .btn.secondary {
+      background: #ffffff;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+
+    .btn.secondary:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+      background: var(--accent-soft);
+    }
+
+    section.section-block {
+      margin-top: 2.85rem;
+    }
+
+    .section-top {
+      margin-bottom: 1.05rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-end;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+    }
+
+    .section-top h2 {
+      font-size: 1.4rem;
+      letter-spacing: -0.015em;
+    }
+
+    .section-top p {
+      color: var(--muted);
+      font-size: 0.92rem;
+    }
+
+    .surface-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.55rem;
+      box-shadow: 0 2px 10px rgba(15, 37, 55, 0.03);
+    }
+
+    .grid-two {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-btn {
+      padding: 0.4rem 0.82rem;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #ffffff;
+      color: var(--muted);
+      font-size: 0.84rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .filter-btn.active,
+    .filter-btn:hover {
+      background: var(--accent-soft);
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .cases-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1.25rem;
+    }
+
+    .case-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 1.45rem;
+      box-shadow: 0 2px 10px rgba(15, 37, 55, 0.03);
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+    }
+
+    .case-box.is-hidden {
+      display: none;
+    }
+
+    .case-tag {
+      font-size: 0.76rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .case-box h3 {
+      font-size: 1.12rem;
+      line-height: 1.3;
+    }
+
+    .ppo-item {
+      border-left: 3px solid var(--accent);
+      padding-left: 0.8rem;
+    }
+
+    .ppo-heading {
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--accent);
+      margin-bottom: 0.16rem;
+    }
+
+    .ppo-item p,
+    .ppo-item ul {
+      font-size: 0.9rem;
+    }
+
+    .ppo-item ul {
+      padding-left: 1.05rem;
+    }
+
+    .ppo-item li {
+      margin-bottom: 0.25rem;
+    }
+
+    .evidence-box {
+      margin-top: auto;
+      background: var(--surface-alt);
+      border-radius: 9px;
+      padding: 0.72rem 0.85rem;
+      font-size: 0.83rem;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+      margin-top: 0.65rem;
+    }
+
+    .chip {
+      background: var(--chip-bg);
+      color: var(--chip-ink);
+      border: 1px solid var(--border);
+      border-radius: 7px;
+      padding: 0.34rem 0.68rem;
+      font-size: 0.85rem;
+    }
+
+    .cert-entry {
+      padding: 0.88rem 0;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+    }
+
+    .cert-entry:first-child {
+      padding-top: 0;
+    }
+
+    .cert-entry:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .cert-link {
+      font-size: 0.88rem;
+      font-weight: 600;
+      white-space: nowrap;
+    }
+
+    .tba {
+      color: var(--muted);
+      font-style: italic;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.15fr;
+      gap: 1.25rem;
+    }
+
+    .detail-row {
+      margin-bottom: 0.8rem;
+      font-size: 0.94rem;
+    }
+
+    .detail-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .detail-key {
+      display: block;
+      font-size: 0.74rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .input-group {
+      margin-bottom: 0.85rem;
+    }
+
+    .input-group label {
+      display: block;
+      font-size: 0.86rem;
+      font-weight: 600;
+      margin-bottom: 0.3rem;
+    }
+
+    .input-group input,
+    .input-group textarea {
+      width: 100%;
+      padding: 0.62rem 0.75rem;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.92rem;
+      color: var(--ink);
+      background: #ffffff;
+    }
+
+    .input-group input:focus,
+    .input-group textarea:focus {
+      outline: 2px solid var(--accent-soft);
+      border-color: var(--accent);
+    }
+
+    .feedback-msg {
+      margin-top: 0.55rem;
+      font-size: 0.86rem;
+      color: var(--accent);
+      min-height: 1.2em;
+    }
+
+    .footer {
+      max-width: 1140px;
+      margin: 2.5rem auto 0;
+      padding: 1.25rem 1.25rem 2.5rem;
+      border-top: 1px solid var(--border);
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      color: var(--muted);
+      font-size: 0.85rem;
+    }
+
+    @media (max-width: 980px) {
+      .cases-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 780px) {
+      .hero {
+        grid-template-columns: 1fr;
+      }
+      .portrait {
+        width: 140px;
+        height: 168px;
+      }
+      .grid-two,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header class="navbar">
+    <div class="nav-container">
+      <a class="brand" href="#home">
+        <span class="brand-indicator" aria-hidden="true"></span>
+        <span>Dhairya Sharma</span>
+      </a>
+      <nav class="nav-menu" aria-label="Primary Navigation">
+        <a href="#home">Home</a>
+        <a href="#about">About</a>
+        <a href="#projects">Projects</a>
+        <a href="#skills">Skills &amp; Tools</a>
+        <a href="#certifications">Certifications</a>
+        <a href="#contact">Contact</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="page-shell">
+    <section id="home" aria-label="Home">
+      <div class="hero">
+        <div class="portrait">
+          <img src="WhatsApp Image 2026-10-29 at 15.22.07.jpeg" alt="Dhairya Sharma portrait" />
+        </div>
+        <div>
+          <div class="pills">
+            <span class="pill">Target Role: Business Analyst</span>
+            <span class="pill">Target Role: Data Analyst</span>
+            <span class="pill muted">PGDM (General) &middot; FIIB New Delhi</span>
+          </div>
+          <h1>Dhairya Sharma</h1>
+          <p class="credentials-line">PGDM (General), Fortune Institute of International Business (FIIB), New Delhi &middot; BBA – IT, SICSR Pune ('24) &middot; Delhi &amp; Gurugram</p>
+          <p class="positioning-copy">
+            Second-year PGDM (General) student at FIIB New Delhi combining an Information Technology management background with CXO-office retail analytics internship experience, focused on structured reporting, data analysis, and business decision support.
+          </p>
+          <div class="hero-actions">
+            <a class="btn" href="#projects">View Case Studies</a>
+            <a class="btn secondary" href="https://www.linkedin.com/in/dhairyya-sharma-92494a24a/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            <a class="btn secondary" href="#contact">Resume PDF: <span class="tba">&nbsp;To Be Added</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="about" class="section-block" aria-label="About">
+      <div class="section-top">
+        <div>
+          <h2>About</h2>
+          <p>Academic background, career focus, and practical experience.</p>
+        </div>
+      </div>
+      <div class="surface-card">
+        <p style="margin-bottom: 0.85rem;">
+          I am a second-year PGDM (General) student at the Fortune Institute of International Business (FIIB), New Delhi, holding a Bachelor of Business Administration in Information Technology (BBA – IT, 2024) from the Symbiosis Institute of Computer Studies and Research (SICSR), Pune, with schooling from DPS, Meerut (CBSE, Class XII in 2021 and Class X in 2019).
+        </p>
+        <p style="margin-bottom: 0.85rem;">
+          My target roles are <strong>Business Analyst</strong> and <strong>Data Analyst</strong>, where structured data exploration, operational tracking, customer/market analysis, and stakeholder alignment support business decisions.
+        </p>
+        <p>
+          Between January 18, 2024 and April 30, 2024, I worked as an Intern in the CXO Office at Lenskart Solutions Pvt. Ltd., tracking footfall and weekly KPIs, maintaining an Excel dashboard for store growth/de-growth/flat trends, supporting funnel and propensity-based targeting for Singapore store activities, and coordinating store/marketing tasks.
+        </p>
+      </div>
+    </section>
+
+    <section id="projects" class="section-block" aria-label="Projects">
+      <div class="section-top">
+        <div>
+          <h2>Case Studies &amp; Experience</h2>
+          <p>Three shortlisted projects structured around Purpose, Process, and Outcome.</p>
+        </div>
+        <div class="filter-bar" role="tablist" aria-label="Filter case studies">
+          <button type="button" class="filter-btn active" data-filter="all">All (3)</button>
+          <button type="button" class="filter-btn" data-filter="internship">Internship</button>
+          <button type="button" class="filter-btn" data-filter="academic">Academic</button>
+        </div>
+      </div>
+
+      <div class="cases-grid">
+        <article class="case-box" data-category="internship">
+          <div class="case-tag">Internship &middot; Lenskart (Jan 18 – Apr 30, 2024)</div>
+          <h3>Business Analyst Intern – CXO Office, Lenskart</h3>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Purpose</div>
+            <p>Support CXO-level visibility and store performance review—including Singapore store activity—by monitoring footfall, tracking core retail KPIs, and identifying targeting and growth opportunities.</p>
+          </div>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Process &amp; Individual Contribution</div>
+            <ul>
+              <li>Tracked footfall and refreshed weekly KPI reports (including ASP, ATV, gross orders, and gross revenue) while maintaining the Excel tracker/dashboard.</li>
+              <li>Built and maintained an Excel dashboard evaluating store growth, de-growth, and flat trends.</li>
+              <li>Performed funnel analysis and propensity-based targeting to identify potential customers, and recommended adjustments to marketing strategies, targeting platforms, and audiences for Singapore store activities.</li>
+              <li>Handled ad-hoc coordination tasks such as checking influencer video postings and confirming store staffing requirements with store managers.</li>
+            </ul>
+          </div>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Outcome</div>
+            <p>Supported consistent KPI and footfall reporting, trend visibility, and targeting recommendations associated with a higher conversion rate than prior on Singapore store initiatives. Specific numeric figures: <span class="tba">To Be Added</span>.</p>
+          </div>
+
+          <div class="evidence-box">
+            <strong>Evidence &amp; Privacy:</strong> Completion certificate and offer letter verified on record; confidential internal company figures and proprietary processes are omitted. Public artifacts: <span class="tba">To Be Added</span>.
+          </div>
+        </article>
+
+        <article class="case-box" data-category="academic">
+          <div class="case-tag">Academic Project &middot; Customer Analytics</div>
+          <h3>Segmentation of Credit Card Customers</h3>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Purpose</div>
+            <p>Group credit card customers by behavioral and usage attributes to support clearer customer reporting and financial planning.</p>
+          </div>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Process &amp; Individual Contribution</div>
+            <ul>
+              <li>Examined customer spend patterns, payment history, and credit usage to create distinct customer segments.</li>
+              <li>Organized segment findings to support focused reporting and planning discussions.</li>
+              <li>Personal vs. team contribution details and specific tooling workflow: <span class="tba">To Be Added</span>.</li>
+            </ul>
+          </div>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Outcome</div>
+            <p>Provided structured customer groupings to enable more focused reporting and financial planning. Quantitative metrics: <span class="tba">To Be Added</span>.</p>
+          </div>
+
+          <div class="evidence-box">
+            <strong>Evidence Links:</strong> Dataset, code/workbook, and presentation: <span class="tba">To Be Added</span>.
+          </div>
+        </article>
+
+        <article class="case-box" data-category="academic">
+          <div class="case-tag">Academic Project &middot; Forecasting</div>
+          <h3>Walmart Store Sales Forecasting</h3>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Purpose</div>
+            <p>Analyze historical store sales trends and forecast sales behavior to support comparison and planning around purchasing patterns.</p>
+          </div>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Process &amp; Individual Contribution</div>
+            <ul>
+              <li>Used time series analysis—including graphical exploration, moving averages, and exponential smoothing—to measure trend behavior.</li>
+              <li>Built an ARIMA model to evaluate customer purchasing patterns and generate forecasts.</li>
+              <li>Personal vs. team contribution details: <span class="tba">To Be Added</span>.</li>
+            </ul>
+          </div>
+
+          <div class="ppo-item">
+            <div class="ppo-heading">Outcome</div>
+            <p>Generated trend comparisons and ARIMA-based sales forecasts for purchasing pattern analysis. Forecast accuracy figures and outputs: <span class="tba">To Be Added</span>.</p>
+          </div>
+
+          <div class="evidence-box">
+            <strong>Evidence Links:</strong> Code, notebook/spreadsheet, and report: <span class="tba">To Be Added</span>.
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills" class="section-block" aria-label="Skills and Tools">
+      <div class="section-top">
+        <div>
+          <h2>Skills &amp; Tools</h2>
+          <p>Separate lists of demonstrable skills and software/tools from your resume and project records, without inflated proficiency claims.</p>
+        </div>
+      </div>
+
+      <div class="grid-two">
+        <div class="surface-card">
+          <h3 style="font-size: 1.05rem;">Analytical &amp; Business Skills</h3>
+          <div class="chips">
+            <span class="chip">KPI &amp; Footfall Tracking</span>
+            <span class="chip">Funnel Analysis</span>
+            <span class="chip">Propensity-Based Targeting</span>
+            <span class="chip">Customer Segmentation</span>
+            <span class="chip">Time Series Analysis &amp; ARIMA</span>
+            <span class="chip">Statistical Modelling / Machine Learning</span>
+            <span class="chip">Financial Modeling Fundamentals</span>
+            <span class="chip">International Business &amp; FX Basics</span>
+            <span class="chip">Generative AI &amp; Workflow Automation Basics</span>
+            <span class="chip">Stakeholder Management</span>
+            <span class="chip">Decision Making</span>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="font-size: 1.05rem;">Software &amp; Technical Tools</h3>
+          <div class="chips">
+            <span class="chip">MS Excel (Dashboards, Trackers, PivotTables)</span>
+            <span class="chip">Power BI</span>
+            <span class="chip">Python</span>
+            <span class="chip">MySQL</span>
+            <span class="chip">GitHub</span>
+            <span class="chip">Google Workspace Studio</span>
+            <span class="chip">Streamlit</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="certifications" class="section-block" aria-label="Certifications">
+      <div class="section-top">
+        <div>
+          <h2>Certifications</h2>
+          <p>Verified LinkedIn Learning certificate links alongside credentials listed on your resume.</p>
+        </div>
+      </div>
+
+      <div class="surface-card">
+        <div class="cert-entry">
+          <div>
+            <strong>GitHub Essential Training: 1 The Basics</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: LinkedIn Learning</div>
+          </div>
+          <a class="cert-link" href="https://www.linkedin.com/learning/certificates/d66ec807a0b3c719ef0c6a8a80839f9b819d69abf405a11a23c48f91a69828e3?trk=share_certificate" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>Hands-On AI: Build Automated Workflows in Google Workspace Studio</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: LinkedIn Learning</div>
+          </div>
+          <a class="cert-link" href="https://www.linkedin.com/learning/certificates/c99526ab7222831b3fb07ce900ec483aa08f4db6681da404a48fadaeca48567e?trk=share_certificate" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>International Business and Finance</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: LinkedIn Learning</div>
+          </div>
+          <a class="cert-link" href="https://www.linkedin.com/learning/certificates/c9c05cca52feb3b1ef476ea09e47dd08d908c0a60160b74f59bd4108e1c3d621?trk=share_certificate" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>Foreign Exchange Fundamentals</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: LinkedIn Learning</div>
+          </div>
+          <a class="cert-link" href="https://www.linkedin.com/learning/certificates/6bc0db2a4dfe00f7bb41190c45e2338d08b31d57a5e44de995bb887421f94a33?trk=share_certificate" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>Generative AI for Business Analysts</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: LinkedIn Learning</div>
+          </div>
+          <a class="cert-link" href="https://www.linkedin.com/learning/certificates/dd372d01ce88f93d4ca243b1ede12e5c068ea0a4a932561feaeaeb830fc506cc?trk=share_certificate" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>LLM-Powered Applications with Streamlit</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: LinkedIn Learning</div>
+          </div>
+          <a class="cert-link" href="https://www.linkedin.com/learning/certificates/bd5e1801cf595a97b48419ff57ac5ea30c5e42ef74d715d32221a45c1c7ec194?trk=share_certificate" target="_blank" rel="noopener noreferrer">Verify Certificate</a>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>Adv. Cert. in Business Analytics (NASSCOM)</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: AnalytixLab (NASSCOM)</div>
+          </div>
+          <div style="font-size: 0.88rem;">Verification Link: <span class="tba">To Be Added</span></div>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>Financial Modeling Fundamentals</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: <span class="tba">To Be Added</span></div>
+          </div>
+          <div style="font-size: 0.88rem;">Verification Link: <span class="tba">To Be Added</span></div>
+        </div>
+
+        <div class="cert-entry">
+          <div>
+            <strong>Excel: PivotTables in Depth for Business Analysts</strong>
+            <div style="font-size: 0.88rem; color: var(--muted);">Issuer: <span class="tba">To Be Added</span></div>
+          </div>
+          <div style="font-size: 0.88rem;">Verification Link: <span class="tba">To Be Added</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section-block" aria-label="Contact">
+      <div class="section-top">
+        <div>
+          <h2>Contact</h2>
+          <p>Direct contact details, LinkedIn profile, and email composer.</p>
+        </div>
+      </div>
+
+      <div class="contact-grid">
+        <div class="surface-card">
+          <div class="detail-row">
+            <span class="detail-key">Name</span>
+            Dhairya Sharma
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Email</span>
+            <a href="mailto:sdhairya35@gmail.com">sdhairya35@gmail.com</a>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Phone</span>
+            <a href="tel:+918433860314">+91 8433860314</a>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Location</span>
+            Delhi and Gurugram, India
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">LinkedIn</span>
+            <a href="https://www.linkedin.com/in/dhairyya-sharma-92494a24a/" target="_blank" rel="noopener noreferrer">linkedin.com/in/dhairyya-sharma-92494a24a</a>
+          </div>
+          <div class="detail-row">
+            <span class="detail-key">Resume PDF</span>
+            <span class="tba">To Be Added</span>
+          </div>
+        </div>
+
+        <div class="surface-card">
+          <h3 style="font-size: 1.05rem; margin-bottom: 0.3rem;">Compose Email Inquiry</h3>
+          <p style="font-size: 0.85rem; color: var(--muted); margin-bottom: 0.85rem;">
+            Opens your local email client addressed to <code>sdhairya35@gmail.com</code> with your message pre-filled.
+          </p>
+          <form id="contactComposer">
+            <div class="input-group">
+              <label for="nameInput">Your Name</label>
+              <input id="nameInput" name="nameInput" type="text" placeholder="Enter your name" required />
+            </div>
+            <div class="input-group">
+              <label for="messageInput">Message</label>
+              <textarea id="messageInput" name="messageInput" rows="4" placeholder="Enter role details or message..." required></textarea>
+            </div>
+            <button type="submit" class="btn">Open Email Draft</button>
+            <div id="composerStatus" class="feedback-msg" role="status"></div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div>Dhairya Sharma &middot; PGDM (General), FIIB New Delhi</div>
+    <div>Business Analyst &amp; Data Analyst ePortfolio</div>
+  </footer>
+
+  <script>
+    const filterButtons = document.querySelectorAll(".filter-btn");
+    const caseBoxes = document.querySelectorAll(".case-box");
+
+    filterButtons.forEach((btn) => {
+      btn.addEventListener("click", () => {
+        filterButtons.forEach((b) => b.classList.remove("active"));
+        btn.classList.add("active");
+        const filter = btn.getAttribute("data-filter");
+
+        caseBoxes.forEach((box) => {
+          const category = box.getAttribute("data-category");
+          if (filter === "all" || category === filter) {
+            box.classList.remove("is-hidden");
+          } else {
+            box.classList.add("is-hidden");
+          }
+        });
+      });
+    });
+
+    const contactComposer = document.getElementById("contactComposer");
+    const composerStatus = document.getElementById("composerStatus");
+
+    contactComposer.addEventListener("submit", (e) => {
+      e.preventDefault();
+      const name = document.getElementById("nameInput").value.trim();
+      const msg = document.getElementById("messageInput").value.trim();
+      const subject = encodeURIComponent("ePortfolio Inquiry from " + (name || "Recruiter"));
+      const body = encodeURIComponent(msg + (name ? "\n\nFrom: " + name : ""));
+      window.location.href = "mailto:sdhairya35@gmail.com?subject=" + subject + "&body=" + body;
+      composerStatus.textContent = "Opened email draft to sdhairya35@gmail.com.";
+    });
+
+    const navLinks = document.querySelectorAll(".nav-menu a");
+    const sections = document.querySelectorAll("main section[id]");
+
+    window.addEventListener("scroll", () => {
+      let current = "home";
+      sections.forEach((sec) => {
+        if (window.scrollY >= sec.offsetTop - 130) {
+          current = sec.getAttribute("id");
+        }
+      });
+      navLinks.forEach((link) => {
+        link.classList.toggle("active", link.getAttribute("href") === "#" + current);
+      });
+    }, { passive: true });
+  </script>
+</body>
+</html>
